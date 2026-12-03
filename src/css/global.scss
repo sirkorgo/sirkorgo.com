@@ -21,6 +21,9 @@ html {
 *::before,
 *::after {
   box-sizing: border-box;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
 }
 
 body::before {
@@ -93,6 +96,23 @@ main {
   font-weight: 700;
   letter-spacing: -1.5px;
   word-spacing: 0.08em;
+}
+
+.tag {
+  border: 1px solid var(--panel);
+  background: var(--accent);
+  width: fit-content;
+  padding: 3px 7px;
+  min-width: fit-content;
+  text-align: center;
+  color: white;
+  font-family: "JetBrains Mono";
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -1px;
+  word-spacing: 0.08em;
+  height: fit-content;
 }
 
 h3.caption {
@@ -261,7 +281,6 @@ code {
 
 .code-block.wrap {
   white-space: pre-wrap; /* long lines wrap, line breaks are still kept */
-  overflow-wrap: anywhere; /* breaks even unbroken strings like URLs */
 }
 
 .code-block:focus-visible {
@@ -304,6 +323,26 @@ code {
   .index-grid {
     display: flex;
     flex-direction: column-reverse;
+  }
+
+  #latest-art {
+    grid-template-columns: 1fr;
+  }
+
+  #hero-art,
+  #latest-comics {
+    width: 100%;
+  }
+
+  #latest-comics .comic-card {
+    flex: none;
+    height: auto;
+  }
+
+  #latest-comics .comic-thumb {
+    height: 84px;
+    width: 84px;
+    max-width: none;
   }
 
   .index-sidebar {
