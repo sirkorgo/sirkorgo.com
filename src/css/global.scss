@@ -99,13 +99,13 @@ main {
 }
 
 .tag {
-  border: 1px solid var(--panel);
-  background: var(--accent);
+  border: 2px solid var(--accent);
+  background: var(--panel);
   width: fit-content;
   padding: 3px 7px;
   min-width: fit-content;
   text-align: center;
-  color: white;
+  color: var(--accent);
   font-family: "JetBrains Mono";
   font-size: 13px;
   font-style: normal;

@@ -7,9 +7,10 @@ interface Props {
   date?: Date | string;
   author?: string;
   excerpt?: string;
+  tags?: string[];
 }
 
-const { title = "sirkorgo.com", date, author = "sirkorgo", excerpt = "" } = Astro.props;
+const { title = "sirkorgo.com", date, author = "sirkorgo", excerpt = "", tags = [] } = Astro.props;
 
 const pageTitle = `${title} (sirkorgo.com)`;
 const footerTitle = title;
@@ -37,6 +38,9 @@ const formattedDate = date
         <p>
           Posted on {formattedDate}, by {author}
         </p>
+        <div id="post-tags">
+          {tags.map((tag) => <div class="tag">{tag}</div>)}
+        </div>
         <br />
         <slot />
       </section>
