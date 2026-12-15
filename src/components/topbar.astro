@@ -6,44 +6,40 @@ interface Props {
 ---
 
 <section id="topbar">
-  <a href="/">
-    <div id="nav-header">
-      <span class="nh_left">
-        <p>sirkorgo.com</p>
-      </span>
-      <span class="nh_right">
-        <img src="/img/sitelogo.webp" width="49px" height="40px" alt="Site Logo" />
+  <div style="display: flex;justify-content: center;width: 100%;gap: 2px;max-height: 36px;">
+    <div
+      style="height: 36px;background: var(--btn-hover);color: white !important;padding: 10px;border-radius: 20px 3px 3px 5px;">
+      <span
+        style="display: flex;height: 100%;width: fit-content;justify-content: center;align-items: center;">
+        <p style="color: white;">sirkorgo.com</p>
       </span>
     </div>
-  </a>
-  <nav>
-    <span class="nb_left">
-      <a href="/about">
-        <button class:list={["nav-btn", { active: pathname.startsWith("/about") }]}>bio</button>
-      </a>
-      <a href="/portfolio">
-        <button class:list={["nav-btn", { active: pathname.startsWith("/portfolio") }]}>
-          portfolio
-        </button>
-      </a>
-      <a href="/blog">
-        <button class:list={["nav-btn", { active: pathname.startsWith("/blog") }]}>blog</button>
-      </a>
-      <a href="/comics">
-        <button class:list={["nav-btn", { active: pathname.startsWith("/comics") }]}>comics</button>
-      </a>
-      <a href="/guestbook">
-        <button class:list={["nav-btn", { active: pathname.startsWith("/guestbook") }]}>
-          guestbook
-        </button>
-      </a>
-    </span>
-    <span class="nb_right">
-      <span class="stats-counter">
-        <p style="margin: 0px 0px 0px 0px" id="visitors">#⋯</p>
+    <nav style="width: 100%;border-radius: 3px 5px 5px 3px;margin-right: 20px;">
+      <span class="nb_left">
+        <a href="https://beta.sirkorgo.com/about"><button class="nav-btn">bio</button></a><a
+          href="https://beta.sirkorgo.com/portfolio">
+          <button class="nav-btn">portfolio</button>
+        </a><a href="https://beta.sirkorgo.com/blog"><button class="nav-btn">blog</button></a><a
+          href="https://beta.sirkorgo.com/comics">
+          <button class="nav-btn">comics</button>
+        </a><a href="https://beta.sirkorgo.com/guestbook">
+          <button class="nav-btn">guestbook</button>
+        </a>
+      </span><span class="nb_right">
+        <span class="stats-counter">
+          <p style="margin: 0px 0px 0px 0px" id="visitors"># 237</p>
+        </span>
       </span>
+    </nav>
+    <span class="nh_right">
+      <img
+        src="topbar-redesign_files/sitelogo_1--U_xd68.webp"
+        alt="Site Logo"
+        height="36"
+        width="40"
+      />
     </span>
-  </nav>
+  </div>
 </section>
 <script>
   import "../js/navbar.js";
