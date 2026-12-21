@@ -93,14 +93,16 @@ const latestCloudspace = getLatestComicChapter("Cloudspace");
               {
                 recentBlogs.map((post) => (
                   <div class="subsection recent-blogpost">
-                    {" "}
-                    <span>
-                      <h2>{post.data.title}</h2>
-                      <p>{Excerpt(post.body)}</p>
-                    </span>
-                    <span class="post-date">
-                      <p>{post.data.date.toLocaleDateString()}</p>
-                    </span>
+                    <a style="all: unset;" href={`/blog/${post.id}`}>
+                      {" "}
+                      <span>
+                        <h2>{post.data.title}</h2>
+                        <p>{Excerpt(post.body)}</p>
+                      </span>
+                      <span class="post-date">
+                        <p>{post.data.date.toLocaleDateString()}</p>
+                      </span>
+                    </a>
                   </div>
                 ))
               }

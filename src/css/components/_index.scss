@@ -277,6 +277,14 @@ p.welcome-text {
   overflow: hidden;
 }
 
+.caption {
+  transition: all 0.1s ease-in-out;
+}
+
+.comic-card:hover .caption {
+  color: var(--accent);
+}
+
 #latest-comics .comic-meta {
   display: flex;
   flex-direction: column-reverse;

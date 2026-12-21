@@ -1,7 +1,7 @@
 backend:
   name: github
-  repo: sirkorgo/korgoweb
-  branch: main
+  repo: sirkorgo/sirkorgo.com
+  branch: korgoweb7 # TODO: set this back to main
   base_url: https://auth.sirkorgo.com
   scope: repo
   squash_merges: true

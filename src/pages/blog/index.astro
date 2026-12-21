@@ -39,7 +39,13 @@ function formatDate(date: Date) {
               </p>
               <p class="postDate">{formatDate(post.data.date)}</p>
             </div>
+
             <hr style="color: var(--accent);" />
+            <div id="post-tags" style="margin-bottom: 5px;">
+              {post.data.tags.map((tag) => (
+                <div class="tag">{tag}</div>
+              ))}
+            </div>
             <Content />
           </div>
         ))
