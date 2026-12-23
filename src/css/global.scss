@@ -128,9 +128,6 @@ body,
     --bg 0.4s ease;
 }
 
-.navBtn,
-.navBtn.active,
-.navBtn:hover,
 .post,
 .navHeader,
 span,
@@ -203,6 +200,7 @@ h3 {
 
 p,
 li,
+figcaption,
 .links {
   color: var(--text);
   word-spacing: 0.05em;
@@ -216,12 +214,15 @@ li,
   margin: 1px 0 1px 0;
 }
 
+figcaption {
+  line-height: 0.8;
+}
+
 a,
 .link {
   color: var(--accent);
   text-decoration: none;
   font-family: "JetBrains Mono", inherit;
-  font-weight: 700 !important;
 }
 
 small {
@@ -240,6 +241,21 @@ code {
   background: var(--container-bg);
   padding: 10px;
   border-radius: 10px;
+}
+
+pre {
+  font-family: "JetBrains Mono";
+  font-size: 12px;
+  line-height: normal;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: pre;
+  scrollbar-gutter: auto;
+  padding: 5px;
 }
 
 .material-symbols-outlined {
@@ -315,6 +331,14 @@ code {
 }
 
 @media (max-width: 650px) {
+  .nb_left {
+    display: none;
+  }
+
+  #mobile-nav-selector {
+    display: flex;
+  }
+
   #recent-blog {
     display: flex;
     flex-direction: column;

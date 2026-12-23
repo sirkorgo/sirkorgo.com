@@ -405,3 +405,8 @@ p.welcome-text {
     max-width: none;
   }
 }
+
+.status-widget {
+  color: var(--accent) !important;
+  --fill: var(--accent) !important;
+}

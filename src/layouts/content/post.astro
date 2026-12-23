@@ -38,11 +38,13 @@ const formattedDate = date
         <p>
           Posted on {formattedDate}, by {author}
         </p>
-        <div id="post-tags">
+        <div class="post-tags">
           {tags.map((tag) => <div class="tag">{tag}</div>)}
         </div>
         <br />
-        <slot />
+        <div class="post-body">
+          <slot />
+        </div>
       </section>
     </main>
     <Comments />

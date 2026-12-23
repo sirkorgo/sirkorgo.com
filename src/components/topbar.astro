@@ -1,7 +1,9 @@
 ---
 const pathname = Astro.url.pathname;
+const { title } = Astro.props;
 interface Props {
   hideBanner?: boolean;
+  title?: string;
 }
 ---
 
@@ -17,15 +19,29 @@ interface Props {
       </div>
     </a>
     <nav style="width: 100%;border-radius: 3px 5px 5px 3px;">
+      <button type="button" aria-expanded="false" id="mobile-nav-selector">
+        {title} ▾
+      </button>
       <span class="nb_left">
-        <a href="/about"><button class="nav-btn">bio</button></a><a href="/portfolio">
-          <button class="nav-btn">portfolio</button>
-        </a><a href="/blog"><button class="nav-btn">blog</button></a><a href="/comics">
-          <button class="nav-btn">comics</button>
-        </a><a href="/guestbook">
-          <button class="nav-btn">guestbook</button>
+        <a class:list={["nav-btn", { active: pathname.startsWith("/about") }]} href="/about">bio</a>
+        <a
+          class:list={[
+            "nav-btn",
+            { active: pathname.startsWith("/portfolio") || pathname.startsWith("/art") },
+          ]}
+          href="/portfolio">
+          portfolio
+        </a><a class:list={["nav-btn", { active: pathname.startsWith("/blog") }]} href="/blog">
+          blog
+        </a><a class:list={["nav-btn", { active: pathname.startsWith("/comics") }]} href="/comics">
+          comics
+        </a><a
+          class:list={["nav-btn", { active: pathname.startsWith("/guestbook") }]}
+          href="/guestbook">
+          guestbook
         </a>
-      </span><span class="nb_right">
+      </span>
+      <span class="nb_right">
         <span class="stats-counter">
           <p style="margin: 0px 0px 0px 0px" id="visitors"># ⋯</p>
         </span>

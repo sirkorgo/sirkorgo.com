@@ -11,6 +11,9 @@
   margin-top: 20px;
 }
 
+.post-body p {
+  margin-bottom: 1.2em;
+}
 /* page header */
 .pageHeader {
   width: 100%;
@@ -35,6 +38,12 @@
   display: flex;
   flex-direction: row;
   align-items: flex-start;
+}
+
+.post-tags {
+  margin-bottom: 5px;
+  display: flex;
+  gap: 5px;
 }
 
 .comicHeader p {

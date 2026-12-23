@@ -41,12 +41,14 @@ function formatDate(date: Date) {
             </div>
 
             <hr style="color: var(--accent);" />
-            <div id="post-tags" style="margin-bottom: 5px;">
+            <div class="post-tags">
               {post.data.tags.map((tag) => (
                 <div class="tag">{tag}</div>
               ))}
             </div>
-            <Content />
+            <div class="post-body">
+              <Content />
+            </div>
           </div>
         ))
       }
