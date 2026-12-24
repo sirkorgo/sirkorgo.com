@@ -2,7 +2,7 @@
 my website!!! yay woohoo yippee!! powered by astro, coded by me and designed with whimsyyyyy
 please ignore commit messages, they are either something dumb and stupid, or something github copilot decided to auto generate despite me not using any AI on this
 
-anyways
+anyways\
 production site (latest): [https://sirkorgo.com](https://sirkorgo.com)\
 beta site (if any betas are active): [https://beta.sirkorgo.com](https://beta.sirkorgo.com)
 
