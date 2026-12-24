@@ -138,6 +138,7 @@ nav a {
   width: 300px;
   background: #fff;
   margin-top: 18px;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.4));
 }
 
 .mobile-nav-btn {
@@ -156,6 +157,7 @@ nav a {
   height: 18px;
   background: var(--header-bg);
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.4));
 }
 
 .mobile-nav-btn:hover {
