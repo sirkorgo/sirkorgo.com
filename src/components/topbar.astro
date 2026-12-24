@@ -1,10 +1,15 @@
 ---
 const pathname = Astro.url.pathname;
-const { title } = Astro.props;
-interface Props {
-  hideBanner?: boolean;
-  title?: string;
-}
+
+const sections = [
+  { label: "bio", href: "/about", prefixes: ["/about"] },
+  { label: "portfolio", href: "/portfolio", prefixes: ["/portfolio", "/art"] },
+  { label: "blog", href: "/blog", prefixes: ["/blog"] },
+  { label: "comics", href: "/comics", prefixes: ["/comics"] },
+  { label: "guestbook", href: "/guestbook", prefixes: ["/guestbook"] },
+];
+
+const current = sections.find((s) => s.prefixes.some((p) => pathname.startsWith(p)));
 ---
 
 <section id="topbar">
@@ -20,26 +25,26 @@ interface Props {
     </a>
     <nav style="width: 100%;border-radius: 3px 5px 5px 3px;">
       <button type="button" aria-expanded="false" id="mobile-nav-selector">
-        {title} ▾
+        {current?.label ?? "index"} ▾
       </button>
+      <div id="mobile-nav-dropdown">
+        <a class:list={["mobile-nav-btn", { active: pathname === "/" }]} href="/">index</a>
+        {
+          sections.map((s) => (
+            <a class:list={["mobile-nav-btn", { active: s === current }]} href={s.href}>
+              {s.label}
+            </a>
+          ))
+        }
+      </div>
       <span class="nb_left">
-        <a class:list={["nav-btn", { active: pathname.startsWith("/about") }]} href="/about">bio</a>
-        <a
-          class:list={[
-            "nav-btn",
-            { active: pathname.startsWith("/portfolio") || pathname.startsWith("/art") },
-          ]}
-          href="/portfolio">
-          portfolio
-        </a><a class:list={["nav-btn", { active: pathname.startsWith("/blog") }]} href="/blog">
-          blog
-        </a><a class:list={["nav-btn", { active: pathname.startsWith("/comics") }]} href="/comics">
-          comics
-        </a><a
-          class:list={["nav-btn", { active: pathname.startsWith("/guestbook") }]}
-          href="/guestbook">
-          guestbook
-        </a>
+        {
+          sections.map((s) => (
+            <a class:list={["nav-btn", { active: s === current }]} href={s.href}>
+              {s.label}
+            </a>
+          ))
+        }
       </span>
       <span class="nb_right">
         <span class="stats-counter">
