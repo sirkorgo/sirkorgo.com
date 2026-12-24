@@ -24,18 +24,20 @@ const current = sections.find((s) => s.prefixes.some((p) => pathname.startsWith(
       </div>
     </a>
     <nav style="width: 100%;border-radius: 3px 5px 5px 3px;">
-      <button type="button" aria-expanded="false" id="mobile-nav-selector">
-        {current?.label ?? "index"} ▾
-      </button>
-      <div id="mobile-nav-dropdown">
-        <a class:list={["mobile-nav-btn", { active: pathname === "/" }]} href="/">index</a>
-        {
-          sections.map((s) => (
-            <a class:list={["mobile-nav-btn", { active: s === current }]} href={s.href}>
-              {s.label}
-            </a>
-          ))
-        }
+      <div id="mobile-nav">
+        <button type="button" aria-expanded="false" id="mobile-nav-selector">
+          {current?.label ?? "index"} ▾
+        </button>
+        <div id="mobile-nav-dropdown">
+          <a class:list={["mobile-nav-btn", { active: pathname === "/" }]} href="/">index</a>
+          {
+            sections.map((s) => (
+              <a class:list={["mobile-nav-btn", { active: s === current }]} href={s.href}>
+                {s.label}
+              </a>
+            ))
+          }
+        </div>
       </div>
       <span class="nb_left">
         {

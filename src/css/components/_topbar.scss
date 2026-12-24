@@ -9,6 +9,11 @@
   display: none;
 }
 
+#mobile-nav {
+  position: relative;
+  height: 100%;
+}
+
 #mobile-nav-dropdown::after {
   content: "";
   position: absolute;
@@ -132,10 +137,13 @@ nav a {
   z-index: 99999;
   flex-direction: column;
   top: 100%;
+  left: 50%;
+  right: auto;
   border: 3px solid var(--header-bg);
   border-radius: 7px;
   max-width: 500px;
   width: 300px;
+  transform: translateX(-50%);
   background: #fff;
   margin-top: 18px;
   filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.4));
@@ -152,7 +160,7 @@ nav a {
   content: "";
   position: absolute;
   bottom: 100%;
-  left: 20px;
+  left: 50%;
   width: 26px;
   height: 18px;
   background: var(--header-bg);
