@@ -9,6 +9,15 @@
   display: none;
 }
 
+#mobile-nav-dropdown::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  height: 25px;
+}
+
 #mobile-nav-selector,
 .nav-btn {
   padding: 0 5px;
