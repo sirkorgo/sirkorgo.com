@@ -3,46 +3,26 @@ import Layout from "../layouts/default.astro";
 export const title = "404";
 ---
 
-<Layout title={title} default">
+<Layout title={title}>
   <div class="content">
-    <div class="errContainer">
-      <img
-        src="/img/emblems/mono-what.webp"
-        width="400px"
-        height="400px"
-        loading="lazy"
-        decoding="async"
-        alt="Mono confused"
-      />
-      <div>
-        <h1 class="err404" style="font-size: 150px; margin-bottom: 0">404</h1>
-        <br />
-        <p class="err404">
-          <b>
-            There's nothing here. <br />
-            <i>Is this the void?</i>
-          </b>
-        </p>
+    <section class="section">
+      <div class="four-o-four">
+        <img src="/img/emblems/wget-dead.webp" width="200px" />
+        <div style="text-align: center;">
+          <h1 style="font-size: 150px; margin: 0; line-height: 1;">404</h1>
+          <h3 style="margin: 0; margin-bottom: 20px; font-size: 30px;">
+            where are we? widget doesn't seem to know either...
+          </h3>
+        </div>
+        <div
+          style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px;">
+          <p style="text-align: center;">
+            <b>the page you were looking for couldn't be found.</b> this might be because it was moved,
+            or it never existed.
+          </p>
+          <a href="/"><button class="button">Return ↩</button></a>
+        </div>
       </div>
-    </div>
-
-    <div class="errSubtitle">
-      <p style="font-size: 25px; text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25)">
-        The page you’re looking for can’t be found, or it never existed.<br /><small>
-          <i>Check the link for any typos!</i>
-        </small>
-      </p>
-      <br />
-      <a href="/">
-        <p
-          style="
-            font-size: 25px;
-            color: #14bf91;
-            text-shadow: 0 4px 4px rgba(0, 0, 0, 0);
-          ">
-          Back to sirkorgo.com
-        </p>
-      </a>
-    </div>
+    </section>
   </div>
 </Layout>
