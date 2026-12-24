@@ -1,77 +1,123 @@
-@use "colors";
-@use "components/art";
-@use "components/blog";
-@use "components/buttons";
-@use "components/comments";
-@use "components/error";
-@use "components/nav";
-@use "components/post";
+@use "styles" as *;
+@use "components/post" as *;
+@use "components/topbar" as *;
+@use "components/footer" as *;
+@use "components/buttons" as *;
+@use "components/bg" as *;
+@use "components/art" as *;
+@use "components/comments" as *;
+@use "components/index" as *;
+// fonts are now links in the head of layout files
+// when updating fonts, make sure to update each layout file
 
-@use "@fontsource/cabin/400" as *;
-@use "@fontsource/cabin/700" as *;
-@use "@fontsource/cabin/400-italic" as *;
-@use "@fontsource/cabin/700-italic" as *;
-@use "@fontsource/cabin-condensed/400" as *;
-@use "@fontsource/cabin-condensed/500" as *;
-@use "@fontsource/cabin-condensed/600" as *;
-@use "@fontsource/cabin-condensed/700" as *;
-@use "@fontsource/dm-mono/400" as *;
-@use "@fontsource/dm-mono/500" as *;
-@use "@fontsource/dm-mono/400-italic" as *;
-@use "@fontsource/material-symbols-outlined" as *;
 /* base */
 html {
   cursor: url(/img/cursor.webp), auto;
   min-height: 100%;
-
-  /* Transition the registered color variables directly */
-  transition:
-    --html-bg 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    --accent 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    --font 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    --accent-bg-light 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    --accent-bg-dark 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--bg);
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+body::before {
+  background: var(--bg);
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -99999;
 }
 
 body {
-  background: var(--html-bg) !important;
   background-image: none !important;
   margin: 0;
   position: relative;
 }
 
 main {
-  padding-top: 0;
+  padding-top: 20px;
   z-index: 2;
-}
-
-.the-container-that-centers-the-main-content {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  width: 100%;
-}
-
-.nested-section-that-makes-the-content-not-stretch-the-entire-page-why-is-css-so-annoying {
-  max-width: 1200px;
+  margin: 0 auto;
+  max-width: 900px;
+  width: 80%;
+  transition: all 0.3s ease;
 }
 
 .content {
   background: var(--container-bg);
-  padding: 15px;
-  border-radius: 0 0 10px 10px;
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  border-radius: 0 0 15px 15px;
+  z-index: 10;
+  position: relative;
+  display: flex;
+  gap: 3px;
+  flex-direction: column;
+  margin-top: 5px;
 }
 
+.section,
+.sidesection {
+  border: 2px solid var(--accent);
+  background: var(--panel);
+}
+
+.section {
+  padding: 15px;
+}
+
+.sidesection {
+  max-width: 100%;
+}
+
+.subsection {
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  padding: 15px;
+  border-radius: 3px;
+}
+
+.section-title {
+  width: 100%;
+  background: var(--accent);
+  display: flex;
+  padding: 3px 0px 3px 5px;
+}
+
+.caption {
+  color: var(--heading);
+  font-family: "JetBrains Mono";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  word-spacing: 0.08em;
+}
+
+.tag {
+  border: 2px solid var(--accent);
+  background: var(--panel);
+  width: fit-content;
+  padding: 3px 7px;
+  min-width: fit-content;
+  text-align: center;
+  color: var(--accent);
+  font-family: "JetBrains Mono";
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -1px;
+  word-spacing: 0.08em;
+  height: fit-content;
+}
+
+h3.caption {
+  margin: 0 0 10px 0;
+}
 /* transitions */
 body,
 .bg-layer,
@@ -79,13 +125,9 @@ body,
   transition:
     background-color 0.4s ease,
     background 0.4s ease,
-    --html-bg 0.4s ease;
+    --bg 0.4s ease;
 }
 
-/* 3. Keep your UI elements snappy on user interactions */
-.navBtn,
-.navBtn.active,
-.navBtn:hover,
 .post,
 .navHeader,
 span,
@@ -100,7 +142,8 @@ a {
 }
 
 /* page enter animation */
-body > *:not(.navContainer) {
+.content,
+#post-content {
   animation: zoomIn 0.18s ease-out;
 }
 
@@ -112,72 +155,6 @@ html.no-transition *::after {
   -moz-transition: none !important;
   -o-transition: none !important;
   transition: none !important;
-}
-
-/* accent pulse glow */
-.pulse::before {
-  content: "";
-  position: absolute;
-  width: 100%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-
-  background: radial-gradient(circle at center, var(--accent) 0%, rgba(255, 255, 255, 0) 70%);
-
-  animation: none;
-  z-index: -2;
-  border-radius: 50%;
-  will-change: transform;
-}
-
-.bg-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -999999;
-
-  will-change: transform;
-  transform: translate3d(0, 0, 0);
-  background-color: var(--html-bg);
-}
-
-.bg-layer::before {
-  content: "";
-  position: absolute;
-  width: 200%;
-  height: 200%;
-  top: -50%;
-  left: -50%;
-
-  background-image: var(--html-img);
-  background-repeat: repeat;
-  background-size: 200px 200px;
-  opacity: 0.7;
-
-  will-change: transform;
-  animation: scrollBackground 20s linear infinite;
-}
-.bg-layer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50vw 50vh, transparent 0%, var(--html-bg) 575px);
-  pointer-events: none;
-}
-
-body.is-index .bg-layer::before {
-  filter: none;
-  opacity: 1;
-}
-
-/* animations */
-@keyframes scrollBackground {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-200px, -200px, 0);
-  }
 }
 
 @keyframes zoomIn {
@@ -193,61 +170,98 @@ body.is-index .bg-layer::before {
 
 /* typography */
 h1 {
-  font-family: "Cabin Condensed";
+  font-family: "Manrope";
+  font-size: 32px;
+  font-style: normal;
   font-weight: 800;
-  font-size: 30px;
-  color: var(--font);
+  letter-spacing: -2.5px;
+  word-spacing: 0.08em;
+  color: var(--heading);
 }
 
 h2 {
-  font-family: "Cabin Condensed";
-  font-weight: 800;
-  font-size: 25px;
-  color: var(--font);
-  margin-bottom: 3px;
+  font-family: "Manrope";
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -1px !important;
+  margin: 6px 0;
+  word-spacing: 0.08em;
 }
 
 h3 {
-  font-family: "Cabin Condensed";
-  font-weight: 600;
+  font-family: "Manrope";
   font-size: 20px;
-  color: var(--font);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -1px;
+  word-spacing: 0.08em;
 }
 
 p,
-li {
-  font-family: "Cabin";
-  font-weight: normal;
-  font-size: 17px;
-  color: var(--font);
-  margin: 0 0 5px;
-  line-height: 20px;
+li,
+figcaption,
+.links {
+  color: var(--text);
+  word-spacing: 0.05em;
+
+  /* Paragraph */
+  font-family: "JetBrains Mono";
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  margin: 1px 0 1px 0;
 }
 
-a {
-  font-family: "Cabin";
-  font-weight: 800;
-  font-style: normal;
-  line-height: normal;
+p code {
+  font-size: 15px;
+  padding: 0;
+  font-style: italic;
+}
+
+figcaption {
+  line-height: 0.8;
+}
+
+a,
+.link {
+  color: var(--accent);
   text-decoration: none;
-  color: var(--link);
+  font-family: "JetBrains Mono", inherit;
 }
 
 small {
-  font-size: 11px !important;
+  font-size: 10px !important;
+  flex-wrap: nowrap;
 }
 
 code {
-  font-family: "DM Mono";
+  font-family: "JetBrains Mono";
   font-size: 12px;
   line-height: normal;
-  color: var(--font);
+  color: var(--accent);
   text-align: left !important;
   overflow-wrap: break-word;
   word-break: break-all; /* forces breaks even mid-URL if needed */
   background: var(--container-bg);
-  padding: 3px;
+  padding: 10px;
   border-radius: 10px;
+}
+
+pre {
+  font-family: "JetBrains Mono";
+  font-size: 12px;
+  line-height: normal;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: pre;
+  scrollbar-gutter: auto;
+  padding: 5px;
 }
 
 .material-symbols-outlined {
@@ -265,191 +279,153 @@ code {
   -webkit-font-smoothing: antialiased;
 }
 
+.code-block {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-height: calc(1lh + 4px); /* one line, plus 1px padding and 1px border on each side */
+  margin: 0;
+  padding: 1px;
+  overflow-x: auto; /* long snippets scroll sideways */
+  overflow-y: hidden;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  font:
+    0.6rem/1.3 "JetBrains Mono",
+    monospace;
+  color: var(--text);
+  text-align: left;
+  white-space: pre;
+  scrollbar-width: none; /* a visible scrollbar would add a second row of height */
+}
+
+.code-block.wrap {
+  white-space: pre-wrap; /* long lines wrap, line breaks are still kept */
+}
+
+.code-block:focus-visible {
+  outline: 2px solid var(--heading);
+  outline-offset: 2px;
+}
+
+.code-block code {
+  font: inherit;
+}
+
 .heading {
   display: flex;
   align-items: center;
   padding-bottom: 5px;
   gap: 5px;
   margin-bottom: 10px;
-  border-bottom: solid 1px var(--font);
+  border-bottom: solid 1px var(--accent);
 }
 
-.mobileSupportBtn {
-  display: none;
+@media (max-width: 850px) {
+  main {
+    width: 95%;
+  }
 }
 
-/* buttons */
-.generic-btn,
-.dropdown {
-  width: fit-content;
-  height: fit-content;
-  padding: 5px 8px;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  border-radius: 4px;
-  border: var(--btn-border);
-  background: var(--btn-bg);
-  font-family: "Cabin";
-  color: var(--font);
+@media (max-width: 700px) {
+  main {
+    width: 97%;
+    padding-top: 2px;
+  }
 }
 
-.generic-btn:hover {
-  border: 1px solid #1b6fff;
-  background: linear-gradient(180deg, #0a53ff 0%, #81a7ff 100%);
-  color: white;
-}
+@media (max-width: 650px) {
+  .nb_left {
+    display: none;
+  }
 
-/* index.html mood bubble stuff */
-.mood-wrapper {
-  position: relative;
-}
+  #mobile-nav-selector {
+    display: flex;
+  }
 
-.mood-title {
-  font-family: "Cabin";
-  font-weight: 400;
-  font-size: 11px;
-  color: white;
-  background: linear-gradient(0deg, rgb(126, 210, 255) 0%, rgb(31, 147, 255) 88%);
-  border-radius: 150px;
-  padding: 4px 10px;
-  text-align: center;
-  width: fit-content;
-  white-space: nowrap;
-  position: absolute;
-  top: -14px;
-  left: 0; // was left: 50% + transform
-  z-index: 1;
-  box-shadow: 0 4px 3px 0 rgba(0, 0, 0, 0.3);
-}
+  #mobile-nav {
+    display: block;
+  }
 
-.mood-tiny {
-  background: linear-gradient(180deg, #ddf0ff 0%, #b4deff 100%);
-  border: 1.5px solid #96d2ff;
-  border-radius: 150px;
-  position: relative;
-  display: flex;
-  gap: 10px;
-  padding: 3px;
-  justify-content: center;
-}
+  #recent-blog {
+    display: flex;
+    flex-direction: column;
+  }
 
-.mood {
-  font-family: "Cabin";
-  font-weight: 400;
-  font-size: 15px;
-  color: white;
-  background: linear-gradient(0deg, rgb(46, 182, 255) 0%, rgb(0, 106, 255) 88%);
-  border-radius: 150px;
-  padding: 10px;
-  text-align: center;
-  width: fit-content;
-  position: relative;
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-}
+  .index-grid {
+    display: flex;
+    flex-direction: column-reverse;
+  }
 
-/* media queries */
-@media (max-width: 1000px) {
+  #latest-art {
+    grid-template-columns: 1fr;
+  }
+
+  #hero-art,
+  #latest-comics {
+    width: 100%;
+  }
+
+  #latest-comics .comic-card {
+    flex: none;
+    height: auto;
+  }
+
+  #latest-comics .comic-thumb {
+    height: 84px;
+    width: 84px;
+    max-width: none;
+  }
+
+  .index-sidebar {
+    --row: 170px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-rows: repeat(2, var(--row));
+    gap: 5px;
+    height: auto;
+  }
+
+  .index-sidebar > .sidesection {
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .index-sidebar > .sidesection:first-child {
+    grid-row: 1 / span 2;
+  }
+
+  .banner-image {
+    width: 150px;
+    height: 150px;
+  }
+
+  .grid {
+    --cols: 2;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    width: 100%;
+    margin: 0;
+    gap: 5px;
+  }
+
+  .thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
   .archiveShelf {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-  }
-  .mobileSupportBtn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 70px;
   }
 }
-
-@media (max-width: 1200px) {
-  main {
-    margin: 0px 5%;
-  }
-}
-
-@media (max-width: 800px) {
-  .field {
-    display: none;
-  }
-  .bg-layer {
-    -webkit-mask-image: radial-gradient(
-      circle 1px at 50vw 50vh,
-      var(--html-bg) 10%,
-      transparent 300px
-    );
-    mask-image: radial-gradient(circle 1px at 50vw 50vh, var(--html-bg) 10%, transparent 300px);
-  }
-}
-
-@media (max-width: 670px) {
-  .welcome {
-    display: none;
-  }
-
-  .subwelcome {
-    flex-direction: column;
-  }
-
-  main {
-    margin: 0px !important;
-  }
-
-  .bg-layer {
-    -webkit-mask-image: radial-gradient(
-      circle 1px at 50vw 50vh,
-      var(--html-bg) 10%,
-      transparent 200px
-    );
-    mask-image: radial-gradient(circle 1px at 50vw 50vh, var(--html-bg) 10%, transparent 200px);
-  }
-}
-
-@media (max-width: 300px) {
-  #canvas {
-    display: none;
-  }
-
-  #warn {
-    display: flex;
-  }
-}
-
 .status-widget {
   padding: 0 !important;
-}
-
-.welcome {
-  height: fit-content;
-  padding: 10px 10px;
-  border-radius: 14px;
-  background: var(--page-bg-welcome);
-  box-shadow: 0 4px 3px 0 rgba(0, 0, 0, 0.3);
-  min-height: 170px;
-}
-
-.index-grid {
-  display: grid;
-  grid-template-columns: 3fr 1fr; /* roughly matches your old 90/25 split, normalized */
-  grid-template-areas:
-    "main button"
-    "main marquee";
-  gap: 15px;
-}
-
-.index-main {
-  grid-area: main;
-}
-
-.index-button {
-  grid-area: button;
-}
-
-.index-marquee {
-  grid-area: marquee;
 }
 
 .field {
@@ -463,31 +439,4 @@ code {
   transform: translateY(clamp(0px, 8vw, 150px));
 
   z-index: -1;
-}
-@media (max-width: 800px) {
-  .index-grid {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "main"
-      "button"
-      "marquee";
-  }
-}
-
-footer {
-  margin-top: 45px;
-  margin-bottom: 20px;
-  text-align: center;
-  align-items: center;
-  gap: 15px;
-  display: flex;
-  flex-direction: column;
-  justify-content: start;
-  background: var(--container-bg);
-  width: 100%;
-  height: fit-content;
-  padding: 10px;
-  border-radius: 10px;
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
 }

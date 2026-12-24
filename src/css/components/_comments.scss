@@ -1,5 +1,5 @@
 #count {
-  font-family: "Cabin";
+  font-family: "JetBrains Mono";
   font-style: italic;
 }
 
@@ -27,10 +27,10 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
-  background: var(--alt-bg);
+  background: var(--panel);
   padding: 15px;
-  border-radius: 10px;
-  border: var(--btn-border);
+  border-radius: 3px;
+  border: 1px solid var(--accent);
 }
 
 .write.textbox {
@@ -39,8 +39,9 @@
   border-radius: 0;
   border-bottom: 1px solid grey;
   background-color: none;
-  font-family: "Cabin";
-  color: var(--font);
+  font-family: "JetBrains Mono";
+  font-size: 12px;
+  color: var(--text);
 }
 
 #box {
@@ -49,15 +50,4 @@
   gap: 10px;
   width: 100%;
   min-width: 0;
-}
-
-.page {
-  min-width: 400px;
-  height: fit-content;
-  min-height: 1000px;
-  padding: 10px 20px;
-  border-radius: 14px;
-  background: var(--page-bg);
-  box-shadow: 0 4px 9px 0 rgba(0, 0, 0, 0.3);
-  margin: 10px 5vw 30px;
 }

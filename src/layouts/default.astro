@@ -1,21 +1,22 @@
 ---
 // src/layouts/default.astro
 import "../css/global.scss";
-import Navbar from "../components/navbar.astro";
+import Navbar from "../components/topbar.astro";
 import Footer from "../components/footer.astro";
-import Preload from "../components/preload.astro";
+import Bg from "../components/bg.astro";
+
+import icons from "../js/icons.json";
 
 interface Props {
   title?: string;
+  navTitle?: string;
   desc?: string;
-  colors?: string;
   url?: string;
 }
 
 const {
   title = "sirkorgo.com",
   desc = "Home of Sirkorgo, a shapeshifting corgi, and his friends. Read comics about the world he lives in, Cloudspace, and read blog posts from the creator.",
-  colors = "default",
   url = Astro.url.pathname,
 } = Astro.props;
 
@@ -24,14 +25,20 @@ const footerTitle = title;
 ---
 
 <!doctype html>
-<html id="html" class={`${colors} light `} lang="en-US">
+<html id="html" class={`light `} lang="en-US">
   <head>
     <meta charset="utf-8" />
-    <Preload />
     <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline={true} defer src="https://u.widget.st/ar.js"></script>
     <title>{pageTitle}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Manrope:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
 
     <meta property="og:title" content="sirkorgo.com" />
     <meta name="description" content={desc} />
@@ -41,22 +48,11 @@ const footerTitle = title;
   </head>
 
   <body>
-    <img
-      fetchpriority="high"
-      class="field"
-      alt="A distant field on sirkorgo.com"
-      src="/img/bg-field.webp"
-    />
-    <div class="bg-layer"></div>
+    <Bg icons={[icons.sirkorgo, icons.mono, icons.widget]} />
     <main>
-      <section class="the-container-that-centers-the-main-content">
-        <section
-          class="nested-section-that-makes-the-content-not-stretch-the-entire-page-why-is-css-so-annoying">
-          <Navbar />
-          <slot />
-          <Footer title={footerTitle} />
-        </section>
-      </section>
+      <Navbar title={footerTitle} />
+      <slot />
+      <Footer title={footerTitle} />
     </main>
   </body><script is:inline src="https://cursor-party.sirkorgo.workers.dev/cursors.js"></script>
 </html>

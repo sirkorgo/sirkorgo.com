@@ -1,68 +1,203 @@
 ---
 import Layout from "../layouts/default.astro";
-import Banner from "../components/banner.astro";
 import Marquee from "../components/marquee.astro";
-import Changelog from "../components/changelog.astro";
+import Banner from "../components/banner.astro";
+import Gang from "../components/gang.astro";
 export const title = "Index";
+
+import { getCollection } from "astro:content";
+const blog = await getCollection("posts");
+const art = await getCollection("art");
+const comics = await getCollection("comics");
+
+function Excerpt(markdown: string, maxLength = 200) {
+  if (!markdown) return "";
+  const plainText = markdown
+    .replace(/<(small|pre)[\s\S]*?<\/\1>/g, "")
+    .replace(/<[^>]*>/g, "")
+    .replace(/!\[.*?\]\(.*?\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\\$/gm, "")
+    .replace(/^\s*(#+|>|-{3,}|[-*+] )\s*/gm, "")
+    .replace(/[*`~]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (plainText.length <= maxLength) return plainText;
+  return plainText.slice(0, maxLength).trim() + "...";
+}
+
+const sortedPosts = [...blog].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const hero = sortedPosts[0];
+const recentBlogs = sortedPosts.slice(1, 3);
+
+const sortedArt = [...art].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const latestArt = sortedArt[0];
+
+const allComics = await getCollection("comics");
+
+function getLatestComicChapter(seriesName: string): CollectionEntry<"comics"> | undefined {
+  return allComics
+    .filter((entry) => entry.data.series === seriesName)
+    .sort((a, b) => {
+      if (b.data.chapter !== a.data.chapter) {
+        return b.data.chapter - a.data.chapter;
+      }
+      return b.data.date.valueOf() - a.data.date.valueOf();
+    })[0];
+}
+
+const latestMeantime = getLatestComicChapter("Sirkorgo! In the Meantime...");
+const latestCloudspace = getLatestComicChapter("Cloudspace");
 ---
 
-<Layout title={title} colors="index">
-  <div class="container pulse">
-    <div class="content">
-      <section class="index-grid">
-        <div class="index-main">
-          <Banner />
-          <div class="welcome">
-            <span class="heading"><h3 style="margin: 0">Welcome to sirkorgo.com!</h3></span>
-            <div class="subwelcome" style="display: flex">
-              <span style="display: flex; justify-content: center; align-items: center">
-                <img
-                  width="200px"
-                  height="200px"
-                  src="/img/emblems/thegang.webp"
-                  alt="Sirkorgo and friends"
-                />
-              </span>
-              <span>
-                <p>
-                  Hi there! Welcome to sirkorgo.com, the home of Sirkorgo, Widget, Mono, and their
-                  friends! You can view my artworks in the Portfolio, read comics about my OCs in
-                  the Comics page, read my blog posts, or sign the guestbook! I hope you have fun
-                  while you're here!
-                </p>
-                <a href="/about">
-                  <button style="margin-bottom: 10px" class="generic-btn">See more in About</button>
+<Layout title={title}>
+  <div class="content">
+    <div class="welcome">
+      <div style="display: flex; flex-direction: column; gap: 5px;">
+        <h3 class="welcome-text">Heyo! Welcome to sirkorgo.com</h3>
+        <p class="welcome-text">
+          A whimsyful site for my OCs: Sirkorgo, Widget, Mono, and their friends. See my art,
+          comics, and read about my tech ramblings on the blog.<br />
+          <a href="/about">Learn more</a>
+        </p>
+        <div class="index-tag-div">
+          <div class="tag">vocaloid</div>
+          <div class="tag">homelabbing</div>
+          <div class="tag">web-design</div>
+          <div class="tag">webcomics</div>
+          <div class="tag">linux</div>
+          <div class="tag">art</div>
+        </div>
+      </div>
+    </div>
+    <div class="index-grid">
+      <div class="index-main">
+        <section class="section">
+          <div id="recent-blogposts">
+            <h1 style="margin: 0;">Blog Posts</h1>
+            {
+              hero && (
+                <a style="all: unset;" href={`/blog/${hero.id}`}>
+                  <div id="hero-blog" class="subsection recent-blogpost">
+                    <span>
+                      <h2>{hero.data.title}</h2>
+                      <p>{Excerpt(hero.body)}</p>
+                    </span>
+                    <span class="post-date">
+                      <p>{hero.data.date.toLocaleDateString()}</p>
+                    </span>
+                  </div>
                 </a>
-                <span
-                  style="
-                    border-radius: 10px;
-                    background: var(--container-bg);
-                    display: flex;
-                    justify-content: start;
-                    align-items: center;
-                    padding: 5px;
-                    gap: 5px;
-                  ">
-                  <a href="/is-this-site-ai">
-                    <img width="100px" src="/img/buttons/notbyai.svg" alt="Not By AI badge" />
-                  </a>
-
-                  <a href="/is-this-site-ai"><small>View AI Usage Statement</small></a>
-                </span>
-              </span>
+              )
+            }
+            <div id="recent-blog">
+              {
+                recentBlogs.map((post) => (
+                  <div class="subsection recent-blogpost">
+                    <a style="all: unset;" href={`/blog/${post.id}`}>
+                      {" "}
+                      <span>
+                        <h2>{post.data.title}</h2>
+                        <p>{Excerpt(post.body)}</p>
+                      </span>
+                      <span class="post-date">
+                        <p>{post.data.date.toLocaleDateString()}</p>
+                      </span>
+                    </a>
+                  </div>
+                ))
+              }
             </div>
           </div>
-        </div>
-
-        <div class="index-button">
-          <h3>Add my Button!</h3>
-          <span
-            style="
-              text-align: center;
-              display: flex;
-              flex-direction: column;
-              justify-content: center;
-            ">
+        </section>
+        <section class="section">
+          <h1 style="margin: 0;">Artwork & Comics</h1>
+          <div id="latest-art">
+            <div id="hero-art" class="subsection">
+              {
+                latestArt && (
+                  <>
+                    <a href={`/art/${latestArt.id}`}>
+                      <img src={latestArt.data.image} alt={latestArt.data.title} />
+                      <div class="art-meta">
+                        <p class="art-date">{latestArt.data.date.toLocaleDateString()}</p>
+                        <h2>{latestArt.data.title}</h2>
+                      </div>
+                    </a>
+                  </>
+                )
+              }
+            </div>
+            <div id="latest-comics">
+              {
+                latestCloudspace && (
+                  <a
+                    href={`/comics/${latestCloudspace.id}`}
+                    class="subsection comic-card"
+                    id="latest-cloudspace">
+                    <span class="comic-meta">
+                      <p>Chapter {latestCloudspace.data.chapter}</p>
+                      <h3 class="caption" style="margin: 0;">
+                        Cloudspace
+                      </h3>
+                    </span>
+                    <img
+                      src="/img/banners/cloudspace-thumb.gif"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Cloudspace Thumbnail"
+                      width="128"
+                      height="128"
+                      class="comic-thumb"
+                    />
+                  </a>
+                )
+              }
+              {
+                latestMeantime && (
+                  <a
+                    href={`/comics/${latestMeantime.id}`}
+                    class="subsection comic-card"
+                    id="latest-meantime">
+                    <span class="comic-meta">
+                      <p>Chapter {latestMeantime.data.chapter}</p>
+                      <h3 class="caption" style="margin: 0;">
+                        Sirkorgo! In the Meantime...
+                      </h3>
+                    </span>
+                    <img
+                      src="/img/banners/meantime-thumb.gif"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Sirkorgo! In the Meantime... Thumbnail"
+                      width="128"
+                      height="128"
+                      class="comic-thumb"
+                    />
+                  </a>
+                )
+              }
+            </div>
+          </div>
+        </section>
+        <section class="section" style="padding: 0px; padding-bottom: 15px;">
+          <h1 style="margin: 0; padding: 15px;">Meet the cast</h1>
+          <Gang />
+        </section>
+      </div>
+      <div class="index-sidebar">
+        <section class="sidesection banner-sect">
+          <span class="section-title">
+            <h3 class="caption" style="color: white; margin: 0 !important;">now</h3>
+          </span>
+          <div><Banner /></div>
+        </section>
+        <section class="sidesection">
+          <span class="section-title">
+            <h3 class="caption" style="color: white; margin: 0 !important;">add my button!</h3>
+          </span>
+          <div class="button-box">
             <a href="https://www.sirkorgo.com" target="_blank">
               <img
                 src="/img/bumper.gif"
@@ -71,44 +206,19 @@ export const title = "Index";
                 decoding="async"
               />
             </a>
-            <br />
-            <code style="font-size: 9.5px">
-              &lt;a href="https://www.sirkorgo.com" target="_blank"&gt;&lt;img
-              src="https://www.sirkorgo.com/img/bumper.gif"&gt;&lt;/a&gt;
-            </code>
-            <p style="margin-bottom: 0"><small>hotlinking recommended!</small></p>
+            <pre
+              class="code-block"
+              tabindex="0"><code> &lt;a href="https://www.sirkorgo.com" target="_blank"&gt;&lt;img src="https://www.sirkorgo.com/img/bumper.gif"&gt;&lt;/a&gt;</code></pre>
+            <p><small>hotlinking recommended!</small></p>
+          </div>
+        </section>
+        <section class="sidesection">
+          <span class="section-title">
+            <h3 class="caption" style="color: white; margin: 0 !important;">neighbors</h3>
           </span>
-          <span style="display: flex; justify-content: center;">
-            <a href="https://ko-fi.com/sirkorgo">
-              <img width="185" height="37" alt="Support me on Ko-Fi" src="/img/kofi.webp" />
-            </a>
-          </span>
-        </div>
-        <div class="index-marquee">
-          <h3>Buttons & Webrings</h3>
           <Marquee />
-          <span
-            style="
-              display: flex;
-              justify-content: center;
-              flex-direction: column;
-              align-items: center;
-              gap: 10px;
-            ">
-            <iframe
-              width="90"
-              height="90"
-              style="border: none"
-              src="https://nvlk.dimden.dev/"
-              title="neolink"
-              name="neolink">
-            </iframe>
-          </span>
-        </div>
-      </section>
-      <br />
-      <Changelog />
+        </section>
+      </div>
     </div>
   </div>
-  <br />
 </Layout>

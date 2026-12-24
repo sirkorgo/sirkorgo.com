@@ -1,0 +1,66 @@
+---
+const pathname = Astro.url.pathname;
+
+const sections = [
+  { label: "bio", href: "/about", prefixes: ["/about"] },
+  { label: "portfolio", href: "/portfolio", prefixes: ["/portfolio", "/art"] },
+  { label: "blog", href: "/blog", prefixes: ["/blog"] },
+  { label: "comics", href: "/comics", prefixes: ["/comics"] },
+  { label: "guestbook", href: "/guestbook", prefixes: ["/guestbook"] },
+];
+
+const current = sections.find((s) => s.prefixes.some((p) => pathname.startsWith(p)));
+---
+
+<section id="topbar">
+  <div style="display: flex;justify-content: center;width: 100%;gap: 2px;max-height: 36px;">
+    <a href="/">
+      <div
+        style="height: 36px;background: var(--btn-hover);color: white !important;padding: 10px;border-radius: 20px 3px 3px 5px;">
+        <span
+          style="display: flex;height: 100%;width: fit-content;justify-content: center;align-items: center;">
+          <p style="color: white;">sirkorgo.com</p>
+        </span>
+      </div>
+    </a>
+    <nav style="width: 100%;border-radius: 3px 5px 5px 3px;">
+      <div id="mobile-nav">
+        <button type="button" aria-expanded="false" id="mobile-nav-selector">
+          {current?.label ?? "index"} ▾
+        </button>
+        <div id="mobile-nav-dropdown">
+          <a class:list={["mobile-nav-btn", { active: pathname === "/" }]} href="/">index</a>
+          {
+            sections.map((s) => (
+              <a class:list={["mobile-nav-btn", { active: s === current }]} href={s.href}>
+                {s.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <span class="nb_left">
+        {
+          sections.map((s) => (
+            <a class:list={["nav-btn", { active: s === current }]} href={s.href}>
+              {s.label}
+            </a>
+          ))
+        }
+      </span>
+      <span class="nb_right">
+        <span class="stats-counter">
+          <p style="margin: 0px 0px 0px 0px" id="visitors"># ⋯</p>
+        </span>
+      </span>
+    </nav>
+    <span class="nh_right">
+      <a href="/">
+        <img src="/img/sitelogo.webp" alt="Site Logo" height="36" width="40" />
+      </a>
+    </span>
+  </div>
+</section>
+<script>
+  import "../js/navbar.js";
+</script>
