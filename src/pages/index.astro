@@ -74,44 +74,6 @@ const latestCloudspace = getLatestComicChapter("Cloudspace");
     <div class="index-grid">
       <div class="index-main">
         <section class="section">
-          <div id="recent-blogposts">
-            <h1 style="margin: 0;">Blog Posts</h1>
-            {
-              hero && (
-                <a style="all: unset;" href={`/blog/${hero.id}`}>
-                  <div id="hero-blog" class="subsection recent-blogpost">
-                    <span>
-                      <h2>{hero.data.title}</h2>
-                      <p>{Excerpt(hero.body)}</p>
-                    </span>
-                    <span class="post-date">
-                      <p>{hero.data.date.toLocaleDateString()}</p>
-                    </span>
-                  </div>
-                </a>
-              )
-            }
-            <div id="recent-blog">
-              {
-                recentBlogs.map((post) => (
-                  <div class="subsection recent-blogpost">
-                    <a style="all: unset;" href={`/blog/${post.id}`}>
-                      {" "}
-                      <span>
-                        <h2>{post.data.title}</h2>
-                        <p>{Excerpt(post.body)}</p>
-                      </span>
-                      <span class="post-date">
-                        <p>{post.data.date.toLocaleDateString()}</p>
-                      </span>
-                    </a>
-                  </div>
-                ))
-              }
-            </div>
-          </div>
-        </section>
-        <section class="section">
           <h1 style="margin: 0;">Artwork & Comics</h1>
           <div id="latest-art">
             <div id="hero-art" class="subsection">
@@ -177,6 +139,44 @@ const latestCloudspace = getLatestComicChapter("Cloudspace");
                     />
                   </a>
                 )
+              }
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <div id="recent-blogposts">
+            <h1 style="margin: 0;">Blog Posts</h1>
+            {
+              hero && (
+                <a style="all: unset;" href={`/blog/${hero.id}`}>
+                  <div id="hero-blog" class="subsection recent-blogpost">
+                    <span>
+                      <h2>{hero.data.title}</h2>
+                      <p>{Excerpt(hero.body)}</p>
+                    </span>
+                    <span class="post-date">
+                      <p>{hero.data.date.toLocaleDateString()}</p>
+                    </span>
+                  </div>
+                </a>
+              )
+            }
+            <div id="recent-blog">
+              {
+                recentBlogs.map((post) => (
+                  <div class="subsection recent-blogpost">
+                    <a style="all: unset;" href={`/blog/${post.id}`}>
+                      {" "}
+                      <span>
+                        <h2>{post.data.title}</h2>
+                        <p>{Excerpt(post.body)}</p>
+                      </span>
+                      <span class="post-date">
+                        <p>{post.data.date.toLocaleDateString()}</p>
+                      </span>
+                    </a>
+                  </div>
+                ))
               }
             </div>
           </div>
